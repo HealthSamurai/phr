@@ -7,7 +7,7 @@ import {
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, Loader2, Send } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiFetch } from "../../lib/auth";
+import { type AuthUser, apiFetch, fetchAuthUser } from "../../lib/auth";
 
 export const Route = createFileRoute("/_app/consultations/$consultationId")({
 	validateSearch: (search: Record<string, unknown>) => ({
@@ -33,6 +33,16 @@ function ChatPage() {
 	const [text, setText] = useState("");
 	const [sending, setSending] = useState(false);
 	const bottomRef = useRef<HTMLDivElement>(null);
+	const [user, setUser] = useState<AuthUser | null>(null);
+
+	useEffect(() => {
+		fetchAuthUser().then(setUser);
+	}, []);
+
+	// Determine which sender type is "me" based on role
+	const mySenderType = user?.roles?.includes("practitioner")
+		? "practitioner"
+		: "patient";
 
 	const loadMessages = useCallback(() => {
 		apiFetch(
@@ -110,16 +120,16 @@ function ChatPage() {
 							{messages.map((msg) => (
 								<div
 									key={msg.id}
-									className={`flex ${msg.senderType === "patient" ? "justify-end" : "justify-start"}`}
+									className={`flex ${msg.senderType === mySenderType ? "justify-end" : "justify-start"}`}
 								>
 									<div
 										className={`max-w-[75%] rounded-lg px-3 py-2 ${
-											msg.senderType === "patient"
+											msg.senderType === mySenderType
 												? "bg-bg-link text-text-primary_on-brand"
 												: "bg-bg-secondary text-text-primary"
 										}`}
 									>
-										{msg.senderType !== "patient" && (
+										{msg.senderType !== mySenderType && (
 											<p className="text-xs font-medium text-text-tertiary mb-1 capitalize">
 												{msg.senderType}
 											</p>
@@ -127,7 +137,7 @@ function ChatPage() {
 										<p className="text-sm whitespace-pre-wrap">{msg.content}</p>
 										<p
 											className={`mt-1 text-xs ${
-												msg.senderType === "patient"
+												msg.senderType === mySenderType
 													? "text-white/70"
 													: "text-text-tertiary"
 											}`}

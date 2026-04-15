@@ -6,7 +6,7 @@ import type { Patient } from "../../src/fhir-types/hl7-fhir-r4-core/Patient";
 import type { PhrUser } from "../../src/fhir-types/phr-custom/PhrUser";
 import { aidbox, withAidboxUser } from "../aidbox";
 import { jsonError, jsonResponse, toFhirDate } from "../helpers";
-import { getSession } from "../middleware/session";
+import { addPatientIdToSessions, getSession } from "../middleware/session";
 import type { Router } from "../router";
 
 const LINK_URL = "urn:oid:phr:patient-link";
@@ -171,6 +171,9 @@ export function registerPatientRoutes(router: Router) {
 				id: session.id,
 				extension: rebuildExtensions(user, existingLinks),
 			} as PhrUser & { id: string });
+
+			// Update active sessions so patient access works immediately
+			await addPatientIdToSessions(session.id, patient.id ?? "");
 
 			return jsonResponse(patient, 201);
 		});

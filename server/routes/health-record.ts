@@ -334,15 +334,20 @@ export function registerHealthRecordRoutes(router: Router) {
 					],
 				},
 				reaction:
-					body.reaction || body.severity
+					body.reaction?.trim() || body.severity?.trim()
 						? [
 								{
-									manifestation: body.reaction ? [{ text: body.reaction }] : [],
-									severity: body.severity as
-										| "mild"
-										| "moderate"
-										| "severe"
-										| undefined,
+									...(body.reaction?.trim()
+										? { manifestation: [{ text: body.reaction.trim() }] }
+										: {}),
+									...(body.severity?.trim()
+										? {
+												severity: body.severity.trim() as
+													| "mild"
+													| "moderate"
+													| "severe",
+											}
+										: {}),
 								},
 							]
 						: undefined,
@@ -395,22 +400,21 @@ export function registerHealthRecordRoutes(router: Router) {
 							],
 						}
 					: existing.clinicalStatus,
-				reaction:
-					body.reaction !== undefined || body.severity !== undefined
-						? [
-								{
-									manifestation: body.reaction
-										? [{ text: body.reaction }]
-										: (existing.reaction?.[0]?.manifestation ?? []),
-									severity:
-										(body.severity as
-											| "mild"
-											| "moderate"
-											| "severe"
-											| undefined) ?? existing.reaction?.[0]?.severity,
-								},
-							]
-						: existing.reaction,
+				reaction: (() => {
+					const manifestation = body.reaction?.trim()
+						? [{ text: body.reaction.trim() }]
+						: (existing.reaction?.[0]?.manifestation ?? undefined);
+					const severity = body.severity?.trim()
+						? (body.severity.trim() as "mild" | "moderate" | "severe")
+						: existing.reaction?.[0]?.severity;
+					if (!manifestation?.length && !severity) return existing.reaction;
+					return [
+						{
+							...(manifestation?.length ? { manifestation } : {}),
+							...(severity ? { severity } : {}),
+						},
+					];
+				})(),
 				onsetDateTime: toFhirDate(body.onsetDate) ?? existing.onsetDateTime,
 			};
 			const result = await aidbox.update(updated);

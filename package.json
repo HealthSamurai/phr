@@ -14,7 +14,8 @@
 		"generate-types": "tsx scripts/generate-types.ts",
 		"build:init-bundle": "bun scripts/build-init-bundle.ts",
 		"upload:init-bundle": "bun scripts/upload-init-bundle.ts",
-		"migrate": "bun scripts/migrate.ts"
+		"migrate": "bun scripts/migrate.ts",
+		"seed-demo": "bun scripts/seed-demo-data.ts"
 	},
 	"dependencies": {
 		"@formbox/renderer": "^0.3.0",

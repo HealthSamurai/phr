@@ -5,6 +5,7 @@ import {
 	Button,
 	Card,
 	CardContent,
+	DatePickerInput,
 	Input,
 	Label,
 	Select,
@@ -126,16 +127,16 @@ function PatientChartPage() {
 				consults,
 			]) => {
 				setPatient(p as Patient);
-				setProblems(probs as Problem[]);
-				setMedications(meds as Medication[]);
-				setAllergies(allgs as Allergy[]);
-				setSocialHistory(social as Record<string, unknown>[]);
-				setSurgicalHistory(surgical as Record<string, unknown>[]);
-				setHospitalizations(hosp as Record<string, unknown>[]);
-				setDevices(devs as Record<string, unknown>[]);
-				setFamilyHistory(family as Record<string, unknown>[]);
-				setDocuments(docs as DocumentEntry[]);
-				setConsultations(consults as ConsultationEntry[]);
+				setProblems(Array.isArray(probs) ? probs : []);
+				setMedications(Array.isArray(meds) ? meds : []);
+				setAllergies(Array.isArray(allgs) ? allgs : []);
+				setSocialHistory(Array.isArray(social) ? social : []);
+				setSurgicalHistory(Array.isArray(surgical) ? surgical : []);
+				setHospitalizations(Array.isArray(hosp) ? hosp : []);
+				setDevices(Array.isArray(devs) ? devs : []);
+				setFamilyHistory(Array.isArray(family) ? family : []);
+				setDocuments(Array.isArray(docs) ? docs : []);
+				setConsultations(Array.isArray(consults) ? consults : []);
 				setLoading(false);
 			},
 		);
@@ -154,7 +155,7 @@ function PatientChartPage() {
 		const interval = setInterval(() => {
 			apiFetch(`/api/patients/${patientId}/documents`)
 				.then((r) => r.json())
-				.then((docs: DocumentEntry[]) => setDocuments(docs));
+				.then((docs: unknown) => setDocuments(Array.isArray(docs) ? docs : []));
 		}, 3000);
 		return () => clearInterval(interval);
 	}, [hasProcessing, patientId]);
@@ -324,22 +325,28 @@ function PatientChartPage() {
 								</div>
 								<div className="space-y-2">
 									<Label>Onset Date</Label>
-									<Input
+									<DatePickerInput
 										value={extra.onsetDate ?? ""}
-										onChange={(e) =>
-											setExtra({ ...extra, onsetDate: e.target.value })
-										}
-										placeholder="yyyy-mm-dd"
+										onChange={(v) => setExtra({ ...extra, onsetDate: v })}
+										placeholder="dd.mm.yyyy"
 									/>
 								</div>
 							</>
 						)}
 						getDisplay={(item) => item.code?.text ?? ""}
-						getExtra={(item) => ({
-							clinicalStatus:
-								item.clinicalStatus?.coding?.[0]?.code ?? "active",
-							onsetDate: item.onsetDateTime ?? "",
-						})}
+						getExtra={(item) => {
+							const od = item.onsetDateTime ?? "";
+							const parts = od.split("-");
+							const displayDate =
+								parts.length === 3 && parts[0]?.length === 4
+									? `${parts[2]}.${parts[1]}.${parts[0]}`
+									: od;
+							return {
+								clinicalStatus:
+									item.clinicalStatus?.coding?.[0]?.code ?? "active",
+								onsetDate: displayDate,
+							};
+						}}
 						buildBody={(display, extra) => ({
 							display,
 							clinicalStatus: extra.clinicalStatus,

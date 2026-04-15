@@ -17,194 +17,125 @@ Built with [Claude Code](https://claude.ai/claude-code) as an example of agentic
 - **Role-Based Access** - Patient, Practitioner, Admin roles with pipeline-level security guards
 - **Google OAuth** - Authentication via Google accounts
 
-## Tech Stack
+## Screenshots
 
-| Layer | Technology |
-|---|---|
-| **Server** | [Bun](https://bun.sh) with custom HTTP router |
-| **Frontend** | React 19 + [TanStack Router](https://tanstack.com/router) + [TanStack Query](https://tanstack.com/query) |
-| **UI Components** | [@health-samurai/react-components](https://github.com/HealthSamurai/aidbox-ts-sdk) (shadcn-based design system) |
-| **Styling** | Tailwind CSS 4 |
-| **FHIR Server** | [Aidbox](https://www.health-samurai.io/aidbox) (FHIR R4) |
-| **Database** | PostgreSQL 18 (pgvector) |
-| **FHIR Types** | [@atomic-ehr/codegen](https://github.com/atomic-ehr/codegen) (tree-shaken TypeScript types) |
-| **Forms** | [@formbox/renderer](https://github.com/HealthSamurai/formbox-renderer) (FHIR SDC questionnaires) |
-| **AI** | OpenAI GPT-4o (document summaries, copilot chat) |
-| **Auth** | Google OAuth 2.0 + session cookies |
-| **Linting** | [Biome](https://biomejs.dev) |
+**Patient List**
+![Patient List](docs/screenshots/patient-list.png)
+
+**Patient Summary**
+![Patient Summary](docs/screenshots/patient-summary.png)
+
+**Documents with AI Summary**
+![Documents](docs/screenshots/documents.png)
+
+**Consultation Chat**
+![Consultation](docs/screenshots/consultation.png)
 
 ## Architecture
 
 ```
-Browser (React SPA)
-    |
-    +-- Vite dev server (:5173) --- proxies /api, /auth --->+
-    |                                                       |
-    +------- production: served from dist/ ---------------->+
-                                                            |
-                                                     Bun Server (:3335)
-                                                            |
-                                                  +----+----+----+
-                                                  |    |    |    |
-                                                Auth  API  FHIR  Static
-                                                  |    |  Client  Files
-                                                  |    |    |
-                                                  +----+----+
-                                                       |
-                                                  Aidbox (:8080)
-                                                       |
-                                                  PostgreSQL (:5433)
+┌──────────┐     ┌──────────┐     ┌──────────┐     ┌──────────┐
+│  React   │────>│   Bun    │────>│  Aidbox  │────>│ Postgres │
+│   SPA    │     │  Server  │     │  (FHIR)  │     │          │
+└──────────┘     └──────────┘     └──────────┘     └──────────┘
+  :5173 dev        :3335            :8080            :5433
+  Components       API routes       FHIR R4          Sessions
+  TanStack         Auth/CSRF        Resources        Sessions
+  Tailwind         SSE streaming    Access policies   Data
 ```
-
-### Server Middleware Pipeline
-
-Every API request passes through:
-
-1. **Auth Guard** - Session cookie validation for `/api/*`
-2. **CSRF Guard** - Double-submit cookie check for mutations
-3. **Patient Access Guard** - Ensures user has access to requested patient
-4. **Admin Guard** - Role check for `/api/admin/*`
-5. **Practitioner Guard** - Role check for `/api/practitioner/*`
 
 ## Quick Start
 
 ### Prerequisites
 
 - [Bun](https://bun.sh) (v1.3+)
-- [Docker](https://www.docker.com/) (for Aidbox + PostgreSQL)
-- [pnpm](https://pnpm.io/) (for package management)
-- Google OAuth credentials (from [Google Cloud Console](https://console.cloud.google.com/apis/credentials))
-- OpenAI API key (optional, for document summaries and copilot)
+- [Docker](https://www.docker.com/)
 
-### Setup
+### 1. Install & configure
 
 ```bash
-# Clone and install
-git clone <repo-url>
+git clone https://github.com/HealthSamurai/phr.git
 cd phr
-pnpm install
-
-# Configure environment
+bun install
 cp .env.example .env
-# Edit .env with your Google OAuth and OpenAI credentials
-
-# Start infrastructure
-docker compose up -d
-
-# Wait for Aidbox to be healthy (~30s)
-curl -f http://localhost:8080/health
-
-# Initialize FHIR server
-AIDBOX_CLIENT_SECRET=<your-secret> pnpm build:init-bundle
-pnpm upload:init-bundle
-
-# Run database migrations
-pnpm migrate up
-
-# Generate FHIR types
-pnpm generate-types
 ```
 
-### Development
+Edit `.env` — you need **Google OAuth credentials** for login to work:
 
 ```bash
-# Terminal 1: Bun API server (hot reload)
-bun dev:server
+# Get these from https://console.cloud.google.com/apis/credentials
+# 1. Create a new OAuth 2.0 Client ID (Web application)
+# 2. Add http://localhost:3335/auth/google/callback as Authorized redirect URI
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-your-secret
+```
 
-# Terminal 2: Vite dev server (HMR)
-bun dev
+Optional: add `OPENAI_API_KEY` for document summaries and AI copilot.
 
-# Open http://localhost:5173
+### 2. Build init bundle & start Docker
+
+```bash
+# Build FHIR definitions FIRST (Aidbox needs this file on startup)
+bun build:init-bundle
+
+# Start Aidbox + PostgreSQL
+docker compose up -d
+
+# Open http://localhost:8080 and activate your Aidbox license
+# Then wait for Aidbox to be ready:
+curl -f http://localhost:8080/health   # retry until 200
+```
+
+### 3. Initialize & run
+
+```bash
+bun upload:init-bundle    # Load FHIR definitions into Aidbox
+bun migrate up            # Create session table
+
+# Start dev servers (two terminals)
+bun dev:server             # API server (:3335)
+bun dev                    # Vite dev server (:5173)
+```
+
+Open **http://localhost:5173** and sign in with Google.
+
+Optionally, seed demo data (after first login):
+
+```bash
+bun seed-demo    # Creates sample patients, health records, consultations
 ```
 
 ### Production
 
 ```bash
-pnpm build    # Build React SPA
-bun start     # Serve everything from Bun
-# Open http://localhost:3335
+bun build && bun start    # Single server at http://localhost:3335
 ```
 
-## Commands
+### Troubleshooting
 
-```bash
-# Development
-bun dev              # Vite dev server (port 5173)
-bun dev:server       # Bun API server with --watch (port 3335)
+| Problem | Fix |
+|---|---|
+| `init-bundle.json` is a directory | `rm -rf init-bundle.json && bun build:init-bundle` — Docker created it as a volume mount. Build it before `docker compose up`. |
+| Aidbox returns 302 | License not activated. Open http://localhost:8080 in browser. |
+| `upload:init-bundle` fails with JSON error | Aidbox license not activated (returns HTML instead of JSON). Open http://localhost:8080 and activate. |
+| Login doesn't work | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` not set in `.env`. |
+| Can't access patient after creating | Session is stale. Log out and back in. |
 
-# Build & Run
-pnpm build           # Build React SPA to dist/
-bun start            # Production server
+## Tech Stack
 
-# Code Quality
-pnpm typecheck       # TypeScript type checking
-pnpm lint:check      # Biome linter
-pnpm lint:fix        # Auto-fix lint issues
+| Layer | Technology |
+|---|---|
+| **Server** | [Bun](https://bun.sh) with custom HTTP router |
+| **Frontend** | React 19 + [TanStack Router](https://tanstack.com/router) |
+| **UI Components** | [@health-samurai/react-components](https://github.com/HealthSamurai/aidbox-ts-sdk) |
+| **FHIR Server** | [Aidbox](https://www.health-samurai.io/aidbox) (FHIR R4) |
+| **Database** | PostgreSQL 18 |
+| **FHIR Types** | [@atomic-ehr/codegen](https://github.com/atomic-ehr/codegen) |
+| **Forms** | [@formbox/renderer](https://github.com/HealthSamurai/formbox-renderer) |
+| **AI** | OpenAI GPT-4o |
+| **Auth** | Google OAuth 2.0 |
 
-# FHIR & Infrastructure
-pnpm generate-types           # Generate FHIR R4 TypeScript types
-pnpm build:init-bundle        # Build FHIR init bundle from definitions
-pnpm upload:init-bundle       # Upload init bundle to Aidbox
-pnpm migrate up               # Run database migrations
-pnpm migrate down             # Rollback last migration
-```
-
-## Project Structure
-
-```
-phr/
-+-- server/                    # Bun server (API, auth, middleware)
-|   +-- index.ts               # Entry point: Bun.serve()
-|   +-- router.ts              # HTTP router with :param matching
-|   +-- helpers.ts             # Shared response/validation helpers
-|   +-- aidbox.ts              # FHIR client (Aidbox SDK + JWT auth)
-|   +-- jwt.ts                 # JWT signing for Aidbox
-|   +-- db.ts                  # PostgreSQL connection
-|   +-- middleware/             # Auth, CSRF, session, pipeline guards
-|   +-- routes/                # API route handlers
-|       +-- auth.ts            # Google OAuth, /auth/me, logout
-|       +-- patients.ts        # Patient CRUD + user linking
-|       +-- health-record.ts   # Conditions, medications, allergies, etc.
-|       +-- documents.ts       # Document upload + AI summary
-|       +-- consultations.ts   # Messaging threads
-|       +-- copilot.ts         # AI chat with patient context (SSE)
-|       +-- summary.ts         # Patient summary (Composition)
-|       +-- questionnaire.ts   # Intake form + medical history
-|       +-- admin.ts           # User management, practitioner setup
-|       +-- practitioner.ts    # Practitioner-facing APIs
-|
-+-- src/                       # React SPA (Vite + TanStack Router)
-|   +-- routes/                # File-based routing
-|   |   +-- _app/              # Authenticated layout routes
-|   |   |   +-- patients.tsx              # Patient list
-|   |   |   +-- patients_.$patientId.tsx  # Patient chart (tabbed)
-|   |   |   +-- profile.tsx              # User profile
-|   |   |   +-- intake-form.tsx          # Formbox questionnaire
-|   |   |   +-- medical-history.tsx      # Medical history form
-|   |   |   +-- admin/users.tsx          # Admin user management
-|   |   |   +-- practitioner/            # Practitioner pages
-|   |   +-- login.tsx          # Login page
-|   +-- components/
-|   |   +-- app-sidebar.tsx    # Role-aware sidebar navigation
-|   |   +-- app-layout.tsx     # Authenticated layout wrapper
-|   |   +-- patient-chart/     # Extracted chart section components
-|   +-- lib/
-|   |   +-- auth.ts            # Client auth utilities (CSRF, fetch)
-|   |   +-- patient-utils.ts   # Shared display helpers
-|   +-- fhir-types/            # Generated FHIR R4 TypeScript types
-|
-+-- fhir/definitions/          # FHIR resource definitions
-|   +-- access-control/        # TokenIntrospector, Client, AccessPolicy
-|   +-- custom-resources/      # PhrUser StructureDefinition
-|   +-- search-parameters/     # Custom SearchParameters
-|   +-- questionnaires/        # Intake + medical history questionnaires
-|
-+-- migrations/                # PostgreSQL migrations (session table)
-+-- scripts/                   # Build, generate, migrate scripts
-+-- docker-compose.yml         # Aidbox + PostgreSQL
-```
-
-## FHIR Resources Used
+## FHIR Resources
 
 | Resource | Purpose |
 |---|---|
@@ -212,20 +143,33 @@ phr/
 | Condition | Problems / diagnoses |
 | MedicationStatement | Current medications |
 | AllergyIntolerance | Allergies and reactions |
-| Observation | Social history (tobacco, alcohol, exercise) |
+| Observation | Social history |
 | Procedure | Surgical history |
 | Encounter | Hospitalizations |
-| Device | Implanted devices |
 | FamilyMemberHistory | Family medical history |
-| DocumentReference | Uploaded medical documents |
-| Composition | Patient summary with LOINC sections |
+| DocumentReference | Medical documents |
+| Composition | Patient summary (LOINC sections) |
 | CommunicationRequest | Consultation threads |
-| Communication | Consultation messages |
-| Questionnaire | SDC-compliant form definitions |
-| QuestionnaireResponse | Completed form submissions |
-| Consent | Patient consents |
+| Communication | Messages |
+| Questionnaire / QuestionnaireResponse | SDC forms |
 | Practitioner | Healthcare providers |
-| PhrUser (custom) | Application user with roles and patient links |
+| PhrUser (custom) | App user with roles and patient links |
+
+## Commands
+
+```bash
+bun dev              # Vite dev server
+bun dev:server       # Bun API server (hot reload)
+bun build           # Build React SPA
+bun start            # Production server
+bun typecheck       # Type-check
+bun lint:check      # Lint
+bun lint:fix        # Auto-fix
+bun generate-types  # Generate FHIR TypeScript types
+bun build:init-bundle   # Build FHIR init bundle
+bun upload:init-bundle  # Upload to Aidbox
+bun migrate up/down     # Database migrations
+```
 
 ## Claude Code Integration
 
@@ -233,8 +177,6 @@ This project includes Claude Code skill definitions in `.claude/skills/`:
 
 - **`generate-types`** - Generate FHIR TypeScript types with tree-shaking
 - **`hs-react-components`** - Look up Health Samurai design system components
-
-These skills allow Claude Code to assist with FHIR type generation and UI development using the correct component APIs.
 
 ## License
 

@@ -153,3 +153,32 @@ export async function switchRole(
 export async function invalidateUserSessions(userId: string): Promise<void> {
 	await db`DELETE FROM phr.user_sessions WHERE user_id = ${userId}`;
 }
+
+/**
+ * Add a patientId to all active sessions for a user.
+ * Call this when a new patient is linked to avoid requiring re-login.
+ */
+export async function addPatientIdToSessions(
+	userId: string,
+	patientId: string,
+): Promise<void> {
+	const sessions = await db`
+    SELECT id, data FROM phr.user_sessions
+    WHERE user_id = ${userId} AND expires_at > NOW()
+  `;
+	for (const session of sessions) {
+		const data =
+			typeof session.data === "string"
+				? JSON.parse(session.data)
+				: session.data;
+		const sessionUser = data as SessionUser;
+		if (!sessionUser.patientIds.includes(patientId)) {
+			sessionUser.patientIds.push(patientId);
+			await db`
+        UPDATE phr.user_sessions
+        SET data = ${JSON.stringify(sessionUser)}
+        WHERE id = ${session.id}
+      `;
+		}
+	}
+}

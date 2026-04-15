@@ -4,7 +4,7 @@
 
 import { aidbox, withAidboxUser } from "../aidbox";
 import { jsonError, jsonResponse } from "../helpers";
-import { getSession } from "../middleware/session";
+import { addPatientIdToSessions, getSession } from "../middleware/session";
 import {
 	extractBasicInfoConsent,
 	extractMedicalHistory,
@@ -137,6 +137,9 @@ export function registerQuestionnaireRoutes(router: Router) {
 					id: session.id,
 					extension: extensions,
 				} as Record<string, unknown> & { id: string });
+
+				// Update active sessions so patient access works immediately
+				await addPatientIdToSessions(session.id, actualPatientId);
 			}
 
 			return jsonResponse({ ...saved, patientId: actualPatientId }, 201);
