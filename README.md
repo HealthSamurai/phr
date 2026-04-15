@@ -60,12 +60,11 @@ bun install
 cp .env.example .env
 ```
 
-Edit `.env` — you need **Google OAuth credentials** for login to work:
+Edit `.env` — you need **Google OAuth credentials** for login to work. Follow [Google's guide to create OAuth credentials](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred), then:
 
 ```bash
-# Get these from https://console.cloud.google.com/apis/credentials
-# 1. Create a new OAuth 2.0 Client ID (Web application)
-# 2. Add http://localhost:3335/auth/google/callback as Authorized redirect URI
+# Application type: Web application
+# Authorized redirect URI: http://localhost:3335/auth/google/callback
 GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=GOCSPX-your-secret
 ```
