@@ -1,0 +1,6 @@
+{
+  "resourceType": "Client",
+  "id": "phr",
+  "secret": "phr-jwt-secret",
+  "grant_types": ["basic"]
+}

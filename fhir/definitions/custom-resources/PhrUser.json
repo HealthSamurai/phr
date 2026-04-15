@@ -1,0 +1,113 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "PhrUser",
+  "url": "http://phr.health/fhir/StructureDefinition/PhrUser",
+  "name": "PhrUser",
+  "title": "PHR User",
+  "status": "active",
+  "description": "Custom resource for PHR application users with authentication and role management",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "PhrUser",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/DomainResource",
+  "derivation": "specialization",
+  "differential": {
+    "element": [
+      {
+        "id": "PhrUser",
+        "path": "PhrUser",
+        "short": "PHR User",
+        "definition": "Custom resource for PHR application users"
+      },
+      {
+        "id": "PhrUser.email",
+        "path": "PhrUser.email",
+        "short": "User email address",
+        "min": 1,
+        "max": "1",
+        "type": [{ "code": "string" }]
+      },
+      {
+        "id": "PhrUser.username",
+        "path": "PhrUser.username",
+        "short": "Unique username",
+        "min": 1,
+        "max": "1",
+        "type": [{ "code": "string" }]
+      },
+      {
+        "id": "PhrUser.firstName",
+        "path": "PhrUser.firstName",
+        "short": "First name",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "string" }]
+      },
+      {
+        "id": "PhrUser.lastName",
+        "path": "PhrUser.lastName",
+        "short": "Last name",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "string" }]
+      },
+      {
+        "id": "PhrUser.roles",
+        "path": "PhrUser.roles",
+        "short": "User roles (patient, admin)",
+        "min": 0,
+        "max": "*",
+        "type": [{ "code": "code" }]
+      },
+      {
+        "id": "PhrUser.active",
+        "path": "PhrUser.active",
+        "short": "Is user active",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "boolean" }]
+      },
+      {
+        "id": "PhrUser.verified",
+        "path": "PhrUser.verified",
+        "short": "Is user verified",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "boolean" }]
+      },
+      {
+        "id": "PhrUser.googleId",
+        "path": "PhrUser.googleId",
+        "short": "Google OAuth ID",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "string" }]
+      },
+      {
+        "id": "PhrUser.avatarUrl",
+        "path": "PhrUser.avatarUrl",
+        "short": "Profile picture URL",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "url" }]
+      },
+      {
+        "id": "PhrUser.createdAt",
+        "path": "PhrUser.createdAt",
+        "short": "Creation timestamp",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "dateTime" }]
+      },
+      {
+        "id": "PhrUser.lastLoginAt",
+        "path": "PhrUser.lastLoginAt",
+        "short": "Last login timestamp",
+        "min": 0,
+        "max": "1",
+        "type": [{ "code": "dateTime" }]
+      }
+    ]
+  }
+}

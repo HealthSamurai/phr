@@ -1,0 +1,1049 @@
+{
+  "description": "Collects allergies & reactions, medical history/conditions, surgeries/hospitalizations/devices, social history, current medications, family history, and records/coordination.",
+  "subjectType": ["Patient"],
+  "date": "2026-02-03",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire"
+    ]
+  },
+  "publisher": "Example Healthcare Org",
+  "name": "AnamnesisMedicalHistory",
+  "item": [
+    {
+      "item": [
+        {
+          "text": "Do you have any allergies or bad reactions to medicines?",
+          "type": "choice",
+          "linkId": "anamnesis.allergies.meds.any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Not sure"
+              }
+            }
+          ]
+        },
+        {
+          "item": [
+            {
+              "text": "Allergen/medicine",
+              "type": "string",
+              "linkId": "anamnesis.allergies.meds.list.substance",
+              "required": true
+            },
+            {
+              "text": "Reaction (what happened?)",
+              "type": "string",
+              "linkId": "anamnesis.allergies.meds.list.reaction",
+              "required": true
+            },
+            {
+              "text": "Severity",
+              "type": "choice",
+              "linkId": "anamnesis.allergies.meds.list.severity",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "code": "mild",
+                    "system": "http://hl7.org/fhir/reaction-event-severity",
+                    "display": "Mild"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "moderate",
+                    "system": "http://hl7.org/fhir/reaction-event-severity",
+                    "display": "Moderate"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "severe",
+                    "system": "http://hl7.org/fhir/reaction-event-severity",
+                    "display": "Severe"
+                  }
+                }
+              ]
+            }
+          ],
+          "text": "Medication allergy / reaction details (repeat for each)",
+          "type": "group",
+          "linkId": "anamnesis.allergies.meds.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.allergies.meds.any"
+            }
+          ]
+        },
+        {
+          "text": "Do you have any other allergies (food, latex, environmental, insect, etc.)?",
+          "type": "choice",
+          "linkId": "anamnesis.allergies.other.any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Not sure"
+              }
+            }
+          ]
+        },
+        {
+          "item": [
+            {
+              "text": "Allergen",
+              "type": "string",
+              "linkId": "anamnesis.allergies.other.list.allergen",
+              "required": true
+            },
+            {
+              "text": "Category",
+              "type": "choice",
+              "linkId": "anamnesis.allergies.other.list.category",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "code": "food",
+                    "system": "http://hl7.org/fhir/allergy-intolerance-category",
+                    "display": "Food"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "environment",
+                    "system": "http://hl7.org/fhir/allergy-intolerance-category",
+                    "display": "Environmental"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "111088007",
+                    "system": "http://snomed.info/sct",
+                    "display": "Latex allergy"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "419199007",
+                    "system": "http://snomed.info/sct",
+                    "display": "Allergy to insect venom"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "OTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                    "display": "Other"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Was this life-threatening (e.g., anaphylaxis)?",
+              "type": "boolean",
+              "linkId": "anamnesis.allergies.other.list.life_threat",
+              "required": true,
+              "initial": [{ "valueBoolean": false }]
+            },
+            {
+              "text": "Reaction (what happened?)",
+              "type": "string",
+              "linkId": "anamnesis.allergies.other.list.reaction",
+              "required": true
+            }
+          ],
+          "text": "Other allergy details (repeat for each)",
+          "type": "group",
+          "linkId": "anamnesis.allergies.other.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.allergies.other.any"
+            }
+          ]
+        }
+      ],
+      "text": "1. Allergies & reactions",
+      "type": "group",
+      "linkId": "anamnesis.allergies"
+    },
+    {
+      "item": [
+        {
+          "text": "Do you have any ongoing medical conditions?",
+          "type": "choice",
+          "linkId": "anamnesis.history.conditions.any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Not sure"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Select all that apply",
+          "type": "choice",
+          "linkId": "anamnesis.history.conditions.list",
+          "repeats": true,
+          "required": true,
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.history.conditions.any"
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "38341003",
+                "system": "http://snomed.info/sct",
+                "display": "High blood pressure (hypertensive disorder)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "13644009",
+                "system": "http://snomed.info/sct",
+                "display": "High cholesterol (hypercholesterolemia)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "73211009",
+                "system": "http://snomed.info/sct",
+                "display": "Diabetes mellitus"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "195967001",
+                "system": "http://snomed.info/sct",
+                "display": "Asthma"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "13645005",
+                "system": "http://snomed.info/sct",
+                "display": "COPD (chronic obstructive pulmonary disease)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "56265001",
+                "system": "http://snomed.info/sct",
+                "display": "Heart disease"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "230690007",
+                "system": "http://snomed.info/sct",
+                "display": "Stroke / cerebrovascular accident"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "266257000",
+                "system": "http://snomed.info/sct",
+                "display": "Transient ischemic attack (TIA)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "709044004",
+                "system": "http://snomed.info/sct",
+                "display": "Chronic kidney disease"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "235856003",
+                "system": "http://snomed.info/sct",
+                "display": "Liver disease"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "66071002",
+                "system": "http://snomed.info/sct",
+                "display": "Hepatitis B"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "50711007",
+                "system": "http://snomed.info/sct",
+                "display": "Hepatitis C"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "14304000",
+                "system": "http://snomed.info/sct",
+                "display": "Thyroid disorder"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "84757009",
+                "system": "http://snomed.info/sct",
+                "display": "Seizure disorder / epilepsy"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "363346000",
+                "system": "http://snomed.info/sct",
+                "display": "Cancer (malignant neoplastic disease)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "85828009",
+                "system": "http://snomed.info/sct",
+                "display": "Autoimmune / inflammatory disease"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "64779008",
+                "system": "http://snomed.info/sct",
+                "display": "Bleeding / clotting disorder"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "86406008",
+                "system": "http://snomed.info/sct",
+                "display": "HIV infection"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "234532001",
+                "system": "http://snomed.info/sct",
+                "display": "Immunodeficiency disorder"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "74732009",
+                "system": "http://snomed.info/sct",
+                "display": "Mental health condition"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "82423001",
+                "system": "http://snomed.info/sct",
+                "display": "Chronic pain"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "OTH",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Other (please specify)"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Other condition(s) (free text)",
+          "type": "string",
+          "linkId": "anamnesis.history.conditions.other_text",
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.history.conditions.any"
+            }
+          ]
+        },
+        {
+          "text": "Upload confirming documents if available (optional)",
+          "type": "attachment",
+          "linkId": "anamnesis.history.conditions.docs",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.history.conditions.any"
+            }
+          ]
+        }
+      ],
+      "text": "2. Medical history",
+      "type": "group",
+      "linkId": "anamnesis.history"
+    },
+    {
+      "item": [
+        {
+          "text": "Past surgeries?",
+          "type": "boolean",
+          "linkId": "anamnesis.surgical.surgeries.any",
+          "initial": [{ "valueBoolean": false }]
+        },
+        {
+          "item": [
+            {
+              "text": "Surgery / procedure",
+              "type": "string",
+              "linkId": "anamnesis.surgical.surgeries.list.name",
+              "required": true
+            },
+            {
+              "text": "Year",
+              "type": "integer",
+              "linkId": "anamnesis.surgical.surgeries.list.year",
+              "required": true
+            },
+            {
+              "text": "Upload confirming documents if available (optional)",
+              "type": "attachment",
+              "linkId": "anamnesis.surgical.surgeries.list.docs",
+              "repeats": true
+            }
+          ],
+          "text": "Surgery details (repeat for each)",
+          "type": "group",
+          "linkId": "anamnesis.surgical.surgeries.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerBoolean": true,
+              "operator": "=",
+              "question": "anamnesis.surgical.surgeries.any"
+            }
+          ]
+        },
+        {
+          "text": "Hospitalizations/ER visits in the past 12 months?",
+          "type": "boolean",
+          "linkId": "anamnesis.surgical.hosp.any",
+          "initial": [{ "valueBoolean": false }]
+        },
+        {
+          "item": [
+            {
+              "text": "Reason",
+              "type": "string",
+              "linkId": "anamnesis.surgical.hosp.list.reason",
+              "required": true
+            },
+            {
+              "text": "Date",
+              "type": "date",
+              "linkId": "anamnesis.surgical.hosp.list.date",
+              "required": true
+            }
+          ],
+          "text": "Hospitalization/ER visit details (repeat for each)",
+          "type": "group",
+          "linkId": "anamnesis.surgical.hosp.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerBoolean": true,
+              "operator": "=",
+              "question": "anamnesis.surgical.hosp.any"
+            }
+          ]
+        },
+        {
+          "text": "Implanted devices (optional)",
+          "type": "choice",
+          "linkId": "anamnesis.surgical.devices",
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "14106009",
+                "system": "http://snomed.info/sct",
+                "display": "Cardiac pacemaker"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "72506001",
+                "system": "http://snomed.info/sct",
+                "display": "Implantable cardioverter-defibrillator (ICD)"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "303533002",
+                "system": "http://snomed.info/sct",
+                "display": "Joint prosthesis / replacement"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "360046005",
+                "system": "http://snomed.info/sct",
+                "display": "Cochlear implant"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "303617005",
+                "system": "http://snomed.info/sct",
+                "display": "Implanted drug delivery device"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "OTH",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Other (please specify)"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Other implanted device(s) (free text)",
+          "type": "string",
+          "linkId": "anamnesis.surgical.devices.other_text"
+        }
+      ],
+      "text": "3. Surgeries, hospitalizations, devices",
+      "type": "group",
+      "linkId": "anamnesis.surgical"
+    },
+    {
+      "item": [
+        {
+          "code": [
+            {
+              "code": "72166-2",
+              "system": "http://loinc.org",
+              "display": "Tobacco smoking status NHIS"
+            }
+          ],
+          "text": "Tobacco/nicotine use",
+          "type": "choice",
+          "linkId": "anamnesis.social.tobacco",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "266919005",
+                "system": "http://snomed.info/sct",
+                "display": "Never smoker"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "8517006",
+                "system": "http://snomed.info/sct",
+                "display": "Former smoker"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "449868002",
+                "system": "http://snomed.info/sct",
+                "display": "Current every day smoker"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "428041000124106",
+                "system": "http://snomed.info/sct",
+                "display": "Current some day smoker"
+              }
+            }
+          ]
+        },
+        {
+          "code": [
+            {
+              "code": "68518-0",
+              "system": "http://loinc.org",
+              "display": "How often do you have a drink containing alcohol"
+            }
+          ],
+          "text": "Alcohol use - How often do you have a drink containing alcohol?",
+          "type": "choice",
+          "linkId": "anamnesis.social.alcohol",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "LA6270-8",
+                "system": "http://loinc.org",
+                "display": "Never"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "LA18926-8",
+                "system": "http://loinc.org",
+                "display": "Monthly or less"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "LA18927-6",
+                "system": "http://loinc.org",
+                "display": "2-4 times a month"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "LA18928-4",
+                "system": "http://loinc.org",
+                "display": "2-3 times a week"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "LA18929-2",
+                "system": "http://loinc.org",
+                "display": "4 or more times a week"
+              }
+            }
+          ]
+        },
+        {
+          "code": [
+            {
+              "code": "89555-7",
+              "system": "http://loinc.org",
+              "display": "Days per week engaged in moderate to vigorous exercise"
+            }
+          ],
+          "text": "For an average week in the last 30 days, how many days per week did you engage in moderate to vigorous exercise?",
+          "type": "integer",
+          "linkId": "anamnesis.social.exercise.days"
+        },
+        {
+          "code": [
+            {
+              "code": "68516-4",
+              "system": "http://loinc.org",
+              "display": "Minutes of moderate to strenuous exercise on exercise days"
+            }
+          ],
+          "text": "On those days, how many minutes on average did you exercise?",
+          "type": "integer",
+          "linkId": "anamnesis.social.exercise.minutes"
+        },
+        {
+          "code": [
+            {
+              "code": "74204-9",
+              "system": "http://loinc.org",
+              "display": "Drug use status"
+            }
+          ],
+          "text": "Recreational drugs",
+          "type": "choice",
+          "linkId": "anamnesis.social.drugs",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "228368009",
+                "system": "http://snomed.info/sct",
+                "display": "Never used recreational drugs"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "44870007",
+                "system": "http://snomed.info/sct",
+                "display": "Former recreational drug use"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "361055000",
+                "system": "http://snomed.info/sct",
+                "display": "Current recreational drug use"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Prefer not to say"
+              }
+            }
+          ]
+        },
+        {
+          "text": "If current: type(s)",
+          "type": "string",
+          "linkId": "anamnesis.social.drugs.types",
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "361055000",
+                "system": "http://snomed.info/sct"
+              },
+              "operator": "=",
+              "question": "anamnesis.social.drugs"
+            }
+          ]
+        }
+      ],
+      "text": "4. Social history",
+      "type": "group",
+      "linkId": "anamnesis.social"
+    },
+    {
+      "item": [
+        {
+          "text": "Are you currently taking any medications?",
+          "type": "choice",
+          "linkId": "anamnesis.meds.any",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "Yes"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "N",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136",
+                "display": "No"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Not sure"
+              }
+            }
+          ]
+        },
+        {
+          "item": [
+            {
+              "text": "Medication name",
+              "type": "string",
+              "linkId": "anamnesis.meds.list.name",
+              "required": true
+            },
+            {
+              "text": "Dose",
+              "type": "string",
+              "linkId": "anamnesis.meds.list.dose",
+              "required": true
+            },
+            {
+              "text": "How often",
+              "type": "string",
+              "linkId": "anamnesis.meds.list.frequency",
+              "required": true
+            },
+            {
+              "text": "Reason (optional)",
+              "type": "string",
+              "linkId": "anamnesis.meds.list.reason"
+            },
+            {
+              "text": "Who prescribed it? (optional)",
+              "type": "string",
+              "linkId": "anamnesis.meds.list.prescriber"
+            }
+          ],
+          "text": "Medication entry (repeat for each)",
+          "type": "group",
+          "linkId": "anamnesis.meds.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerCoding": {
+                "code": "Y",
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0136"
+              },
+              "operator": "=",
+              "question": "anamnesis.meds.any"
+            }
+          ]
+        }
+      ],
+      "text": "5. Current medications",
+      "type": "group",
+      "linkId": "anamnesis.meds"
+    },
+    {
+      "item": [
+        {
+          "text": "Any close blood relatives with significant health conditions?",
+          "type": "boolean",
+          "linkId": "anamnesis.family.any"
+        },
+        {
+          "item": [
+            {
+              "text": "Condition",
+              "type": "choice",
+              "linkId": "anamnesis.family.list.condition",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "code": "53741008",
+                    "system": "http://snomed.info/sct",
+                    "display": "Coronary artery disease (heart attack/angina)"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "230690007",
+                    "system": "http://snomed.info/sct",
+                    "display": "Stroke"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "73211009",
+                    "system": "http://snomed.info/sct",
+                    "display": "Diabetes mellitus"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "38341003",
+                    "system": "http://snomed.info/sct",
+                    "display": "High blood pressure (hypertension)"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "13644009",
+                    "system": "http://snomed.info/sct",
+                    "display": "High cholesterol"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "363346000",
+                    "system": "http://snomed.info/sct",
+                    "display": "Cancer"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "74732009",
+                    "system": "http://snomed.info/sct",
+                    "display": "Mental health condition"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "32895009",
+                    "system": "http://snomed.info/sct",
+                    "display": "Hereditary / genetic disorder"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "UNK",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                    "display": "Unknown"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "OTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                    "display": "Other"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Which relative?",
+              "type": "choice",
+              "linkId": "anamnesis.family.list.relative",
+              "required": true,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "code": "MTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Mother"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "FTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Father"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "SIB",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Sibling"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "CHILD",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Child"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "GRPRN",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Grandparent"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "OTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                    "display": "Other"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Age at diagnosis (if known)",
+              "type": "integer",
+              "linkId": "anamnesis.family.list.age"
+            }
+          ],
+          "text": "Family history entry (repeat for each condition/relative)",
+          "type": "group",
+          "linkId": "anamnesis.family.list",
+          "repeats": true,
+          "enableWhen": [
+            {
+              "answerBoolean": true,
+              "operator": "=",
+              "question": "anamnesis.family.any"
+            }
+          ]
+        }
+      ],
+      "text": "6. Family history (recommended)",
+      "type": "group",
+      "linkId": "anamnesis.family"
+    },
+    {
+      "item": [
+        {
+          "item": [
+            {
+              "text": "Specialty/type",
+              "type": "string",
+              "linkId": "anamnesis.records.specialists.type",
+              "required": true
+            },
+            {
+              "text": "Clinician/clinic name",
+              "type": "string",
+              "linkId": "anamnesis.records.specialists.name",
+              "required": true
+            }
+          ],
+          "text": "Specialists you currently see (repeatable, optional)",
+          "type": "group",
+          "linkId": "anamnesis.records.specialists",
+          "repeats": true
+        },
+        {
+          "text": "Do you have recent labs/imaging you can upload? (optional)",
+          "type": "attachment",
+          "linkId": "anamnesis.records.upload",
+          "repeats": true
+        }
+      ],
+      "text": "7. Records & coordination (recommended)",
+      "type": "group",
+      "linkId": "anamnesis.records"
+    }
+  ],
+  "experimental": true,
+  "resourceType": "Questionnaire",
+  "title": "Medical History",
+  "status": "draft",
+  "language": "en",
+  "id": "1cc49938-4e91-4b36-8c35-bbd6be71d7e0",
+  "url": "http://forms.aidbox.io/questionnaire/medical-history"
+}

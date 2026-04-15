@@ -3,3 +3,8 @@ dist
 .env
 .env.*
 !.env.example
+init-bundle.json
+data/
+.codegen-cache/
+src/routeTree.gen.ts
+.claude/settings.local.json

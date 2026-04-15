@@ -4,19 +4,28 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
+		"dev:server": "bun --watch server/index.ts",
 		"build": "vite build",
 		"preview": "vite preview",
+		"start": "bun server/index.ts",
 		"typecheck": "tsc -b tsconfig.app.json",
 		"lint:check": "biome check",
 		"lint:fix": "biome check --fix",
-		"generate-types": "tsx scripts/generate-types.ts"
+		"generate-types": "tsx scripts/generate-types.ts",
+		"build:init-bundle": "bun scripts/build-init-bundle.ts",
+		"upload:init-bundle": "bun scripts/upload-init-bundle.ts",
+		"migrate": "bun scripts/migrate.ts"
 	},
 	"dependencies": {
+		"@formbox/renderer": "^0.3.0",
+		"@formbox/theme": "^0.3.0",
 		"@health-samurai/aidbox-client": "^0.0.0-alpha.5",
 		"@health-samurai/react-components": "^0.0.0-alpha.20",
 		"@tanstack/react-query": "^5.90.0",
 		"@tanstack/react-router": "^1.166.0",
 		"lucide-react": "^1.0.0",
+		"mupdf": "^1.27.0",
+		"pdf-parse": "^2.4.5",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},
@@ -28,9 +37,10 @@
 		"@types/react": "^19.0.0",
 		"@types/react-dom": "^19.0.0",
 		"@vitejs/plugin-react": "^4.0.0",
+		"bun-types": "^1.3.11",
 		"tailwindcss": "^4.0.0",
-		"tw-animate-css": "^1.0.0",
 		"tsx": "^4.0.0",
+		"tw-animate-css": "^1.0.0",
 		"typescript": "^5.8.0",
 		"vite": "^7.0.0"
 	}

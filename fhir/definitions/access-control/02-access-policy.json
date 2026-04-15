@@ -1,0 +1,35 @@
+{
+  "resourceType": "AccessPolicy",
+  "id": "phr-crud",
+  "engine": "matcho",
+  "matcho": {
+    "jwt": {
+      "iss": "phr"
+    },
+    "params": {
+      "resource/type": {
+        "$enum": [
+          "Patient",
+          "AllergyIntolerance",
+          "Condition",
+          "MedicationStatement",
+          "Observation",
+          "Procedure",
+          "DocumentReference",
+          "FamilyMemberHistory",
+          "Encounter",
+          "Practitioner",
+          "PhrUser",
+          "Questionnaire",
+          "QuestionnaireResponse",
+          "Consent",
+          "Device",
+          "Composition",
+          "Communication",
+          "CommunicationRequest",
+          "Bundle"
+        ]
+      }
+    }
+  }
+}

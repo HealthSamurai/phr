@@ -1,0 +1,423 @@
+{
+  "description": "Collects patient identity/contact, emergency contact/guardian, and required consents.",
+  "subjectType": ["Patient"],
+  "date": "2026-02-03",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire"
+    ]
+  },
+  "publisher": "Example Healthcare Org",
+  "name": "AnamnesisBasicInfoConsent",
+  "item": [
+    {
+      "item": [
+        {
+          "text": "First name",
+          "type": "string",
+          "linkId": "intro.identity.first",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.given",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [{ "system": "http://hl7.org/fhir/questionnaire-item-control", "code": "width", "display": "Width" }]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 40, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Middle name",
+          "type": "string",
+          "linkId": "intro.identity.middle",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.given",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 20, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Last name",
+          "type": "string",
+          "linkId": "intro.identity.last",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.family",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 40, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "code": [
+            {
+              "code": "21112-8",
+              "system": "http://loinc.org",
+              "display": "Birth date"
+            }
+          ],
+          "text": "Date of birth",
+          "type": "date",
+          "linkId": "intro.identity.dob",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 50, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "code": [
+            {
+              "code": "76689-9",
+              "system": "http://loinc.org",
+              "display": "Sex assigned at birth"
+            }
+          ],
+          "text": "Sex assigned at birth",
+          "type": "choice",
+          "linkId": "intro.identity.sex",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "F",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                "display": "Female"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "M",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+                "display": "Male"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "32570691000036108",
+                "system": "http://snomed.info/sct",
+                "display": "Intersex"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "ASKU",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Not sure"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 50, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Phone number",
+          "type": "string",
+          "linkId": "intro.identity.phone",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.telecom",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 50, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Email",
+          "type": "string",
+          "linkId": "intro.identity.email",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.telecom",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 50, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "item": [
+            {
+              "text": "Address line 1",
+              "type": "string",
+              "linkId": "intro.identity.address.line1",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.line"
+            },
+            {
+              "text": "Address line 2 (optional)",
+              "type": "string",
+              "linkId": "intro.identity.address.line2",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.line"
+            },
+            {
+              "text": "City",
+              "type": "string",
+              "linkId": "intro.identity.address.city",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.city",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+                  "valueQuantity": { "value": 50, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+                }
+              ]
+            },
+            {
+              "text": "State",
+              "type": "string",
+              "linkId": "intro.identity.address.state",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.state",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+                  "valueQuantity": { "value": 25, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+                }
+              ]
+            },
+            {
+              "text": "Postal code",
+              "type": "string",
+              "linkId": "intro.identity.address.postal",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.postalCode",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+                  "valueQuantity": { "value": 25, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+                }
+              ]
+            },
+            {
+              "text": "Country",
+              "type": "string",
+              "linkId": "intro.identity.address.country",
+              "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.address.country"
+            }
+          ],
+          "text": "Home address",
+          "type": "group",
+          "linkId": "intro.identity.address"
+        },
+        {
+          "text": "Preferred language",
+          "type": "open-choice",
+          "linkId": "intro.identity.language",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.communication.language",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "en",
+                "system": "urn:ietf:bcp:47",
+                "display": "English"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "es",
+                "system": "urn:ietf:bcp:47",
+                "display": "Spanish"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "fr",
+                "system": "urn:ietf:bcp:47",
+                "display": "French"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "de",
+                "system": "urn:ietf:bcp:47",
+                "display": "German"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "it",
+                "system": "urn:ietf:bcp:47",
+                "display": "Italian"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "1. Identity & contact",
+      "type": "group",
+      "linkId": "intro.identity"
+    },
+    {
+      "item": [
+        {
+          "text": "Emergency contact name",
+          "type": "string",
+          "linkId": "intro.emergency.name",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.contact.name",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 60, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Relationship",
+          "type": "choice",
+          "linkId": "intro.emergency.relationship",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.contact.relationship",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "code": "SIGOTHR",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "display": "Spouse/partner"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "PRN",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "display": "Parent/guardian"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "CHILD",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "display": "Child"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "FRND",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "display": "Friend"
+              }
+            },
+            {
+              "valueCoding": {
+                "code": "OTH",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                "display": "Other"
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width",
+              "valueQuantity": { "value": 40, "unit": "%", "system": "http://unitsofmeasure.org", "code": "%" }
+            }
+          ]
+        },
+        {
+          "text": "Phone number",
+          "type": "string",
+          "linkId": "intro.emergency.phone",
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.contact.telecom"
+        },
+        {
+          "text": "Is the patient a minor (under 18 years old)?",
+          "type": "boolean",
+          "linkId": "intro.emergency.minor",
+          "initial": [{ "valueBoolean": false }]
+        },
+        {
+          "item": [
+            {
+              "text": "Parent/guardian name",
+              "type": "string",
+              "linkId": "intro.emergency.guardian.name"
+            },
+            {
+              "text": "Relationship to patient",
+              "type": "choice",
+              "linkId": "intro.emergency.guardian.relationship",
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "code": "PRN",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                    "display": "Parent/guardian"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "code": "OTH",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+                    "display": "Other"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Parent/guardian phone number",
+              "type": "string",
+              "linkId": "intro.emergency.guardian.phone"
+            },
+            {
+              "text": "Parent/guardian email (optional)",
+              "type": "string",
+              "linkId": "intro.emergency.guardian.email"
+            }
+          ],
+          "text": "Parent/guardian (required for minors)",
+          "type": "group",
+          "linkId": "intro.emergency.guardian",
+          "enableWhen": [
+            {
+              "answerBoolean": true,
+              "operator": "=",
+              "question": "intro.emergency.minor"
+            }
+          ]
+        }
+      ],
+      "text": "2. Emergency contact / guardian",
+      "type": "group",
+      "linkId": "intro.emergency"
+    },
+    {
+      "item": [
+        {
+          "text": "Consent to receive care and to be contacted about appointments/results",
+          "type": "boolean",
+          "linkId": "intro.consents.care_contact",
+          "required": true
+        },
+        {
+          "text": "Authorize sharing information with your care team (referrals, labs, pharmacies) as needed for treatment?",
+          "type": "boolean",
+          "linkId": "intro.consents.share_care_team",
+          "initial": [
+            {
+              "valueBoolean": true
+            }
+          ],
+          "required": true
+        }
+      ],
+      "text": "3. Consents (required)",
+      "type": "group",
+      "linkId": "intro.consents"
+    }
+  ],
+  "experimental": true,
+  "resourceType": "Questionnaire",
+  "title": "Basic Info & Consent",
+  "status": "draft",
+  "language": "en",
+  "id": "20f5c7eb-7abd-4b56-b26e-842d676d3c20",
+  "url": "http://forms.aidbox.io/questionnaire/basic-info---consent"
+}

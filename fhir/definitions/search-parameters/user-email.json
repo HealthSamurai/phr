@@ -1,0 +1,12 @@
+{
+  "resourceType": "SearchParameter",
+  "id": "phr-user-email",
+  "url": "http://phr.health/fhir/SearchParameter/user-email",
+  "name": "PhrUserEmail",
+  "status": "active",
+  "description": "Search PhrUser by email",
+  "code": "email",
+  "base": ["PhrUser"],
+  "type": "string",
+  "expression": "PhrUser.email"
+}

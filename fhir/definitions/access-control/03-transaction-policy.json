@@ -1,0 +1,15 @@
+{
+  "resourceType": "AccessPolicy",
+  "id": "phr-transaction",
+  "engine": "matcho",
+  "matcho": {
+    "jwt": {
+      "iss": "phr"
+    }
+  },
+  "link": [
+    {
+      "reference": "Operation/FhirTransaction"
+    }
+  ]
+}

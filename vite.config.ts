@@ -12,4 +12,11 @@ export default defineConfig({
 		}),
 		react(),
 	],
+	server: {
+		proxy: {
+			"/api": "http://localhost:3335",
+			"/auth": "http://localhost:3335",
+			"/health": "http://localhost:3335",
+		},
+	},
 });

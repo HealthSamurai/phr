@@ -1,7 +1,14 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.4.10/schema.json",
 	"files": {
-		"includes": ["src/**", "!src/routeTree.gen.ts"]
+		"includes": [
+			"src/**",
+			"server/**",
+			"scripts/**",
+			"!src/routeTree.gen.ts",
+			"!server/questionnaire-extraction.ts",
+			"!src/components/formbox-theme.tsx"
+		]
 	},
 	"formatter": {
 		"enabled": true,

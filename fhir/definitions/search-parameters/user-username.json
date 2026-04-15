@@ -1,0 +1,12 @@
+{
+  "resourceType": "SearchParameter",
+  "id": "phr-user-username",
+  "url": "http://phr.health/fhir/SearchParameter/user-username",
+  "name": "PhrUserUsername",
+  "status": "active",
+  "description": "Search PhrUser by username",
+  "code": "username",
+  "base": ["PhrUser"],
+  "type": "string",
+  "expression": "PhrUser.username"
+}

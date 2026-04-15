@@ -1,0 +1,9 @@
+{
+  "resourceType": "TokenIntrospector",
+  "id": "phr-jwt",
+  "type": "jwt",
+  "jwt": {
+    "iss": "phr",
+    "secret": "phr-jwt-secret"
+  }
+}

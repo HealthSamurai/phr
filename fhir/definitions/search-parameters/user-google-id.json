@@ -1,0 +1,12 @@
+{
+  "resourceType": "SearchParameter",
+  "id": "phr-user-google-id",
+  "url": "http://phr.health/fhir/SearchParameter/user-google-id",
+  "name": "PhrUserGoogleId",
+  "status": "active",
+  "description": "Search PhrUser by Google ID",
+  "code": "google-id",
+  "base": ["PhrUser"],
+  "type": "string",
+  "expression": "PhrUser.googleId"
+}
