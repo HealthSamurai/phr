@@ -40,8 +40,8 @@ Built with [Claude Code](https://claude.ai/claude-code) as an example of agentic
 └──────────┘     └──────────┘     └──────────┘     └──────────┘
   :5173 dev        :3335            :8080            :5433
   Components       API routes       FHIR R4          Sessions
-  TanStack         Auth/CSRF        Resources        Sessions
-  Tailwind         SSE streaming    Access policies   Data
+  TanStack         Auth/CSRF        Resources        Data
+  Tailwind         SSE streaming    Access policies
 ```
 
 ## Quick Start
@@ -157,23 +157,25 @@ bun build && bun start    # Single server at http://localhost:3335
 ## Commands
 
 ```bash
-bun dev              # Vite dev server
-bun dev:server       # Bun API server (hot reload)
-bun build           # Build React SPA
-bun start            # Production server
-bun typecheck       # Type-check
-bun lint:check      # Lint
-bun lint:fix        # Auto-fix
-bun generate-types  # Generate FHIR TypeScript types
-bun build:init-bundle   # Build FHIR init bundle
-bun upload:init-bundle  # Upload to Aidbox
-bun migrate up/down     # Database migrations
+bun dev                  # Vite dev server
+bun dev:server           # Bun API server (hot reload)
+bun build                # Build React SPA
+bun start                # Production server
+bun typecheck            # Type-check
+bun lint:check           # Lint
+bun lint:fix             # Auto-fix
+bun generate-types       # Generate FHIR TypeScript types
+bun build:init-bundle    # Build FHIR init bundle
+bun upload:init-bundle   # Upload to Aidbox
+bun migrate up/down      # Database migrations
+bun seed-demo            # Seed sample patients and health records
 ```
 
 ## Claude Code Integration
 
 This project includes Claude Code skill definitions in `.claude/skills/`:
 
+- **`aidbox`** - Aidbox FHIR platform — REST API, access policies, configuration, environment variables
 - **`generate-types`** - Generate FHIR TypeScript types with tree-shaking
 - **`hs-react-components`** - Look up Health Samurai design system components
 
